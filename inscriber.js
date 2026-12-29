@@ -79,7 +79,7 @@ const futhark_younger_short = {
 	"b": "ᛓ",
 	"p": "ᛓ",
 	"m": "ᛙ",
-	"l": "ᛧ",
+	"l": "ᛚ",
 
 	"ei": "ᛆᛁ",
 	"ey": "ᛆᚢ",
@@ -320,7 +320,11 @@ function transcribe_futhark_younger(text2, short) {
 	}
 
 	if (text.length > 2 && text.endsWith("r") && output.endsWith("ᚱ") && !"aáeéiíoóuúæœøǫr".includes(text.charAt(text.length - 2))) {
-		output = output.substring(0, output.length - 1) + "ᛦ";
+		if (short) {
+			output = output.substring(0, output.length - 1) + "ᛧ";
+		} else {
+			output = output.substring(0, output.length - 1) + "ᛦ";
+		}
 	}
 
 	return output;
