@@ -1,17 +1,78 @@
-@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap');
+@font-face {
+	font-family: "Metamorphous";
+	src: url("fonts/Metamorphous-Regular.ttf") format("opentype");
+}
+
+@font-face {
+	font-family: "Norse";
+	src: url("fonts/Norse-KaWl.otf") format("opentype");
+}
+
+@font-face {
+	font-family: "Noto Sans";
+	src: url("fonts/NotoSans-VariableFont_wdth,wght.ttf") format("opentype");
+}
+
+body {
+	background: black;
+}
 
 h1 {
 	@media (max-width: 500px) {
-		font-size: calc(64px * 0.66);
+		font-size: calc(38px * 0.75);
 		margin-top: 0;
 	}
 
 	@media (min-width: 500px) {
-		font-size: 64px;
+		font-size: 38px;
+		margin-left: 6px;
 	}
 
-	font-family: 'IM Fell English SC', serif;
+	font-family: 'Metamorphous', sans-serif;
+	color: white;
+	user-select: none;
+}
+
+p, label, select {
+	@media (max-width: 500px) {
+		font-size: calc(18px * 0.75);
+	}
+
+	@media (min-width: 500px) {
+		font-size: 18px;
+	}
+
+	font-family: 'Noto Sans', sans-serif;
+	color: white;
+}
+
+select {
+	width: 100px;
+
+	border: 1px solid white;
+	border-radius: 0;
+
+	background: black;
+}
+
+textarea {
+	resize: none;
+	width: 100%;
+	height: 10rem;
+
+	border: 1px solid white;
+	background: #222222;
+}
+
+textarea:focus {
+	resize: none;
+	width: 100%;
+	height: 10rem;
+
+	outline: none !important;
+
+	border: 1px solid red;
+	background: #222222;
 }
 
 .h1favicon {
@@ -23,7 +84,6 @@ h1 {
 	@media (min-width: 500px) {
 		width: 96px;
 		height: 96px;
-		margin-top: 32px;
 	}
 }
 
@@ -37,56 +97,7 @@ h1 {
 	}
 }
 
-h2 {
-	@media (max-width: 500px) {
-		font-size: calc(28px * 0.66);
-	}
-
-	@media (min-width: 500px) {
-		font-size: 28px;
-	}
-
-	font-family: 'Noto Sans', serif;
-	color: slategrey;
-}
-
-.h2font {
-	@media (max-width: 500px) {
-		font-size: calc(28px * 0.66);
-	}
-
-	@media (min-width: 500px) {
-		font-size: 28px;
-	}
-	
-	font-family: 'Noto Sans', serif;
-}
-
-h3 {
-	@media (max-width: 500px) {
-		font-size: calc(24px * 0.66);
-	}
-
-	@media (min-width: 500px) {
-		font-size: 24px;
-	}
-
-	font-family: 'Noto Sans', serif;
-}
-
-h4 {
-	@media (max-width: 500px) {
-		font-size: calc(20px * 0.66);
-	}
-
-	@media (min-width: 500px) {
-		font-size: 20px;
-	}
-
-	font-family: 'Noto Sans', serif;
-}
-
-p {
+.input {
 	@media (max-width: 500px) {
 		font-size: calc(18px * 0.75);
 	}
@@ -95,170 +106,19 @@ p {
 		font-size: 18px;
 	}
 
-	font-family: 'Noto Sans', serif;
+	font-family: 'Noto Sans', sans-serif;
+	color: white;
 }
 
-.pfont {
+.output {
 	@media (max-width: 500px) {
-		font-size: calc(18px * 0.75);
+		font-size: calc(36px * 0.75);
 	}
 
 	@media (min-width: 500px) {
-		font-size: 18px;
+		font-size: 36px;
 	}
 
-	font-family: 'Noto Sans', serif;
-}
-
-.ipa {
-	@media (max-width: 500px) {
-		font-size: calc(20px * 0.66);
-	}
-
-	@media (min-width: 500px) {
-		font-size: 20px;
-	}
-
-	font-family: Gentium, 'Gentium Plus', GentiumAlt, 'DejaVu Sans', 'Segoe UI', 'Lucida Grande', 'Charis SIL', 'Doulos SIL', 'TITUS Cyberbit Basic', 'Code2000', 'Lucida Sans Unicode', sans-serif;
-	font-variant-ligatures: none;
-	font-weight: normal;
-}
-
-h1 a {
-	color: black;
-}
-
-a:not(h1 a):link {
-	color: blue;
-	text-decoration: none;
-}
-
-a:not(h1 a):hover {
-	color: blue;
-	text-decoration: underline;
-}
-
-a:not(h1 a):visited {
-	color: blue;
-	text-decoration: none;
-}
-
-.inputbox {
-	width: 230px;
-}
-
-.submit {
-	margin-left: 8px;
-	width: 100px;
-
-	border: 2px solid black;
-	border-radius: 0;
-}
-
-.button {
-	width: 100px;
-
-	border: 2px solid black;
-	border-radius: 0;
-}
-
-.checkbox {
-	width: 1em;
-	height: 1em;
-
-	outline: 1.5px solid black !important;
-	border-radius: 0;
-}
-
-.letterlist {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 16px;
-}
-
-.center {
-	width: 100%;
-	justify-content: center;
-	text-align: center;
-}
-
-.list {
-	display: grid;
-
-	grid-auto-flow: column;
-	grid-template-rows: repeat(var(--words-per-column), 35px);
-}
-
-.list4 {
-	display: grid;
-
-	grid-auto-flow: column;
-	grid-template-rows: repeat(100, 65px);
-}
-
-.listitem {
-	width: 100%;
-}
-
-table {
-	border-collapse: collapse;
-}
-
-th, td {
-	border: 1px solid black;
-	padding: 8px;
-	text-align: center;
-}
-
-th {
-	background: gainsboro;
-	text-align: center;
-}
-
-textarea {
-	resize: none;
-	width: 100%;
-	height: 10rem;
-}
-
-/* This shit down here is the body padding (adds space around the side of the window) */
-/* Mobile sizes */
-@media (max-width: 500px) {
-	.body {
-		margin-left: 10px;
-		margin-right: 10px;
-	}
-
-	.nowrap {
-		width: calc(100vw - 50px);
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-}
-
-/* Desktop sizes */
-@media (min-width: 500px) {
-	.body {
-		margin-left: 50px;
-		margin-right: 50px;
-	}
-
-	.nowrap {
-		width: calc(100vw - 100px);
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-}
-
-.textcenter {
-	padding-top: calc(10px);
-}
-
-.footer {
-	height: 60px;
-	vertical-align: center;
-	justify-content: center;
-	background: gainsboro;
+	font-family: 'Norse', sans-serif;
+	color: white;
 }

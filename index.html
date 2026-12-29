@@ -9,7 +9,7 @@
 </head>
 <body>
 <div class="body">
-	<span class="titlespan"><img class="h1favicon" src="images/favicon.png" alt="favicon"><h1><a href="index.html">Runic Transcriber</a></h1></span>
+	<span class="titlespan"><img class="h1favicon" src="images/favicon.png" alt="favicon"><h1>Runic Transcriber</h1></span>
 	<hr>
 	<p>Are you tired of those pesky "translators" that only accept English text? Are you in need of something better and more sophisticated? Fear no more, for the almighty <i>Runic Transcriber 3000</i> is here to save the day! Transcribe archaic texts into their runes by pasting it (or typing it) into the input field below, and voilà!</p>
 	<label for="alphabet" class="pfont">Alphabet:</label>&nbsp&nbsp<select name="alphabet" id="alphabet" class="pfont button" style="width: auto;" onchange="transcribe();">
@@ -22,10 +22,13 @@
 		<option value="runes_medieval_2">Medieval Scandinavian runes (stings)</option>
 	</select>
 	<br>
-	<label for="input" class="pfont">Input</label>
-	<textarea id="input" class="pfont" onchange="transcribe();"></textarea>
-	<label for="output" class="pfont">Output</label>
-	<textarea id="output" class="pfont" readonly></textarea>
+	<br>
+	<label for="input">Input</label>
+	<textarea id="input" class="input" onchange="transcribe();"></textarea>
+	<br>
+	<br>
+	<label for="output">Output</label>
+	<textarea id="output" class="output" readonly></textarea>
 </div>
 
 <script src="inscriber.js"></script>
