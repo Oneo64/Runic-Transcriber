@@ -8,6 +8,7 @@ const futhark_younger_long = {
 	"ý": "ᚢ",
 	"œ": "ᚢ",
 	"ø": "ᚢ",
+	"ǿ": "ᚢ",
 	"v": "ᚢ",
 	"þ": "ᚦ",
 	"ð": "ᚦ",
@@ -37,8 +38,8 @@ const futhark_younger_long = {
 	"l": "ᛚ",
 
 	"ei": "ᛅᛁ",
-	"ey": "ᛅᛁ",
-	"au": "ᚬᚢ",
+	"ey": "ᛅᚢ",
+	"au": "ᛅᚢ",
 };
 
 const futhark_younger_short = {
@@ -51,6 +52,7 @@ const futhark_younger_short = {
 	"ý": "ᚢ",
 	"œ": "ᚢ",
 	"ø": "ᚢ",
+	"ǿ": "ᚢ",
 	"v": "ᚢ",
 	"þ": "ᚦ",
 	"ð": "ᚦ",
@@ -80,8 +82,8 @@ const futhark_younger_short = {
 	"l": "ᛧ",
 
 	"ei": "ᛆᛁ",
-	"ey": "ᛆᛁ",
-	"au": "ᚭᚢ",
+	"ey": "ᛆᚢ",
+	"au": "ᛆᚢ",
 };
 
 const futhark_younger_replacements = {
@@ -207,6 +209,7 @@ const runes_medieval = {
 	"ú": "ᚢ",
 	"œ": "ᚢ",
 	"ø": "ᚢ",
+	"ǿ": "ᚢ",
 	"v": "ᚢ",
 	"þ": "ᚦ",
 	"ð": "ᚦ",
@@ -248,6 +251,7 @@ const runes_medieval_2 = {
 	"ú": "ᚢ",
 	"œ": "ᚤ",
 	"ø": "ᚤ",
+	"ǿ": "ᚤ",
 	"þ": "ᚦ",
 	"ð": "ᚧ",
 	"o": "ᚮ",
