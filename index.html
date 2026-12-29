@@ -38,7 +38,7 @@
 	const option = document.getElementById("alphabet");
 
 	const illegal = ["-", "  "];
-	const punctuation = [",", ".", "?", "!", ";", ":", "\"", "'"];
+	const punctuation = [",", ".", "?", "!", ";", ":", "\"", "'", "\n"];
 
 	const separator_clause = [",", ":", "\"", "'"];
 	const separator_sentence = [".", "?", "!", ";"];
@@ -49,7 +49,13 @@
 
 		// sanitise
 		for (var i = 0; i < punctuation.length; i++) {
-			if (inputText.includes(punctuation[i])) inputText = inputText.replaceAll(punctuation[i], " " + punctuation[i]);
+			if (inputText.includes(punctuation[i])) {
+				if (punctuation[i] == "\n") {
+					inputText = inputText.replaceAll(punctuation[i], " " + punctuation[i] + " ");
+				} else {
+					inputText = inputText.replaceAll(punctuation[i], " " + punctuation[i]);
+				}
+			}
 		}
 
 		for (var i = 0; i < illegal.length; i++) {
@@ -62,6 +68,11 @@
 
 		// resolve for each word
 		for (var i = 0; i < words.length; i++) {
+			if (words[i] == "\n") {
+				outputText += "\n";
+				continue;
+			}
+
 			var check_a = i < words.length - 1;
 			var check_b = !punctuation.includes(words[i + 1]);
 
