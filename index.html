@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Runic Transcriber</title>
+	<link rel="stylesheet" href="style.css">
+	<link rel="icon" type="image/x-icon" href="images/favicon.png">
+</head>
+<body>
+<div class="body">
+	<span class="titlespan"><img class="h1favicon" src="images/favicon.png" alt="favicon"><h1><a href="index.html">Runic Transcriber</a></h1></span>
+	<hr>
+	<p>Are you tired of those pesky "translators" that only accept English text? Are you in need of something better and more sophisticated? Fear no more, for the almighty <i>Runic Transcriber 3000</i> is here to save the day! Transcribe archaic texts into their runes by pasting it (or typing it) into the input field below, and voilà!</p>
+	<label for="alphabet" class="pfont">Alphabet:</label>&nbsp&nbsp<select name="alphabet" id="alphabet" class="pfont button" style="width: auto;" onchange="transcribe();">
+		<option value="futhark_younger_long">Younger Futhark (OWN)</option>
+		<option value="futhark_younger_short">Younger Futhark (OEN)</option>
+		<option value="futhark_elder_pgmc">Elder Futhark (Proto-Germanic)</option>
+		<option value="futhark_elder_norse">Elder Futhark (Proto-Norse)</option>
+		<option value="runes_anglo">Anglo-Saxon runes</option>
+		<option value="runes_medieval">Medieval Scandinavian runes</option>
+		<option value="runes_medieval_2">Medieval Scandinavian runes (stings)</option>
+	</select>
+	<br>
+	<label for="input" class="pfont">Input</label>
+	<textarea id="input" class="pfont" onchange="transcribe();"></textarea>
+	<label for="output" class="pfont">Output</label>
+	<textarea id="output" class="pfont" readonly></textarea>
+</div>
+
+<script src="inscriber.js"></script>
+<script>
+	const input = document.getElementById("input");
+	const output = document.getElementById("output");
+	const option = document.getElementById("alphabet");
+
+	const illegal = ["-", "  "];
+	const punctuation = [",", ".", "?", "!", ";", ":", "\"", "'"];
+
+	//const separator_clause = [",", ":", ";", "\"", "'"];
+	//const separator_sentence = [".", "?", "!"];
+
+	function transcribe() {
+		// prepare variables
+		var inputText = input.value.toLowerCase();
+
+		// sanitise
+		for (var i = 0; i < punctuation.length; i++) {
+			if (inputText.includes(punctuation[i])) inputText = inputText.replaceAll(punctuation[i], " " + punctuation[i]);
+		}
+
+		for (var i = 0; i < illegal.length; i++) {
+			if (inputText.includes(illegal[i])) inputText = inputText.replaceAll(illegal[i], " " + illegal[i]);
+		}
+
+		// prepare variables
+		var words = inputText.split(" ");
+		var outputText = "";
+
+		// resolve for each word
+		for (var i = 0; i < words.length; i++) {
+			var check_a = i < words.length - 1;
+			var check_b = !punctuation.includes(words[i + 1]);
+
+			if (punctuation.includes(words[i])) {
+				if (check_a && check_b) outputText += runic_punctuation.double;
+			} else {
+				switch (option.value) {
+					case "futhark_younger_long":
+						outputText += transcribe_futhark_younger(words[i], false);
+						break;
+
+					case "futhark_younger_short":
+						outputText += transcribe_futhark_younger(words[i], true);
+						break;
+
+					case "futhark_elder_pgmc":
+						outputText += transcribe_simple(words[i], futhark_elder_pgmc);
+						break;
+
+					case "futhark_elder_norse":
+						outputText += transcribe_simple(words[i], futhark_elder_norse);
+						break;
+
+					case "runes_anglo":
+						outputText += transcribe_simple(words[i], runes_anglo);
+						break;
+
+					case "runes_medieval":
+						outputText += transcribe_simple(words[i], runes_medieval);
+						break;
+
+					case "runes_medieval_2":
+						outputText += transcribe_simple(words[i], runes_medieval_2);
+						break;
+				}
+
+				if (check_a && check_b) outputText += runic_punctuation.single;
+			}
+		}
+
+		output.value = outputText;
+	}
+</script>
+</body>
+</html>
