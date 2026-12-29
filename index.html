@@ -40,8 +40,8 @@
 	const illegal = ["-", "  "];
 	const punctuation = [",", ".", "?", "!", ";", ":", "\"", "'"];
 
-	//const separator_clause = [",", ":", ";", "\"", "'"];
-	//const separator_sentence = [".", "?", "!"];
+	const separator_clause = [",", ":", ";", "\"", "'"];
+	const separator_sentence = [".", "?", "!"];
 
 	function transcribe() {
 		// prepare variables
@@ -65,7 +65,9 @@
 			var check_a = i < words.length - 1;
 			var check_b = !punctuation.includes(words[i + 1]);
 
-			if (punctuation.includes(words[i])) {
+			if (separator_clause.includes(words[i])) {
+				if (check_a && check_b) outputText += runic_punctuation.single;
+			} else if (separator_sentence.includes(words[i])) {
 				if (check_a && check_b) outputText += runic_punctuation.double;
 			} else {
 				switch (option.value) {
