@@ -12,7 +12,7 @@
 	<span class="titlespan"><img class="h1favicon" src="images/favicon.png" alt="favicon"><h1>Runic Transcriber</h1></span>
 	<hr>
 	<p>Are you tired of those pesky "translators" that only accept English text? Are you in need of something better and more sophisticated? Fear no more, for the almighty <i>Runic Transcriber 3000</i> is here to save the day! Transcribe archaic texts into their runes by pasting it (or typing it) into the input field below, and voilà!</p>
-	<label for="alphabet" class="pfont">Alphabet:</label>&nbsp&nbsp<select name="alphabet" id="alphabet" class="pfont button" style="width: auto;" onchange="transcribe();">
+	<label for="alphabet">Alphabet:</label>&nbsp&nbsp<select name="alphabet" id="alphabet" class="button" style="width: auto;" onchange="transcribe();">
 		<option value="futhark_younger_long">Younger Futhark (OWN)</option>
 		<option value="futhark_younger_short">Younger Futhark (OEN)</option>
 		<option value="futhark_elder_pgmc">Elder Futhark (Proto-Germanic)</option>
@@ -29,6 +29,16 @@
 	<br>
 	<label for="output">Output</label>
 	<textarea id="output" class="output" readonly></textarea>
+	<br>
+	<br>
+	<hr>
+	<br>
+	<p>This is a table containing pangrams in various languages. You can try them out!</p>
+	<table><tbody>
+		<tr> <td>Old Norse</td> <td>Kvemi nýr varðmaðr hér, leiðsk þjófar nú báðar pínur ok fyrirdǿmingar.</td> </tr>
+		<tr> <td>Old English</td> <td>Sēo ġeong ġiefu hielt wlitiġan blōstman mid rēad and gyldnum pricum.</td> </tr>
+		<tr> <td>Proto-Germanic</td> <td>Fagraniz kattiwiz hezǫ̂ hallōz būwidē an staupammai bergai.</td> </tr>
+	</tbody></table>
 </div>
 
 <script src="inscriber.js"></script>

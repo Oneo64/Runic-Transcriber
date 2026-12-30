@@ -40,6 +40,8 @@ const futhark_younger_long = {
 	"ei": "ᛅᛁ",
 	"ey": "ᛅᚢ",
 	"au": "ᛅᚢ",
+
+	"x": "ᚴᛋ",
 };
 
 const futhark_younger_short = {
@@ -84,6 +86,8 @@ const futhark_younger_short = {
 	"ei": "ᛆᛁ",
 	"ey": "ᛆᚢ",
 	"au": "ᛆᚢ",
+
+	"x": "ᚴᛌ",
 };
 
 const futhark_younger_replacements = {
@@ -359,7 +363,7 @@ function transcribe_futhark_younger(text2, short) {
 		if (skip > 1) i += skip - 1;
 	}
 
-	if (text.length > 2 && text.endsWith("r") && output.endsWith("ᚱ") && !"aáeéiíoóuúæœøǫr".includes(text.charAt(text.length - 2))) {
+	if (text.length > 2 && text.endsWith("r") && output.endsWith("ᚱ") && !"aáeéiíoóuúyýæœøǫr".includes(text.charAt(text.length - 2))) {
 		if (short) {
 			output = output.substring(0, output.length - 1) + "ᛧ";
 		} else {
