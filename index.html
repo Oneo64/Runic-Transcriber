@@ -12,29 +12,29 @@
 	<span class="titlespan"><img class="h1favicon" src="images/favicon.png" alt="favicon"><h1>Runic Transcriber 3000</h1></span>
 	<hr>
 	<p>Are you tired of those pesky "translators" that only accept English text? Are you in need of something better and more sophisticated? Fear no more, for the almighty <i>Runic Transcriber 3000</i> is here to save the day! Transcribe archaic texts into their runes by pasting it (or typing it) into the input field below, and voilà!</p>
-	<label for="alphabet">Alphabet:</label>&nbsp&nbsp<select name="alphabet" id="alphabet" class="button" style="width: auto;" onchange="transcribe();">
-		<option value="futhark_younger_long">Younger Futhark (OWN)</option>
-		<option value="futhark_younger_short">Younger Futhark (OEN)</option>
-		<option value="futhark_elder_pgmc">Elder Futhark (Proto-Germanic)</option>
-		<option value="futhark_elder_norse">Elder Futhark (Proto-Norse)</option>
-		<option value="runes_anglo">Anglo-Saxon runes</option>
-		<option value="runes_medieval">Medieval Scandinavian runes</option>
-		<option value="runes_medieval_2">Medieval Scandinavian runes (stings)</option>
-		<option value="runes_english">English runes (joke option)</option>
-	</select>
-	<br>
-	<br>
+	<div class="center">
+		<select name="alphabet" id="alphabet" class="button" style="width: auto;" onchange="do_placeholder(); transcribe();">
+			<option value="futhark_younger_long">Younger Futhark (OWN)</option>
+			<option value="futhark_younger_short">Younger Futhark (OEN)</option>
+			<option value="futhark_elder_pgmc">Elder Futhark (Proto-Germanic)</option>
+			<option value="futhark_elder_norse">Elder Futhark (Proto-Norse)</option>
+			<option value="runes_anglo">Anglo-Saxon runes</option>
+			<option value="runes_medieval">Medieval Scandinavian runes</option>
+			<option value="runes_medieval_2">Medieval Scandinavian runes (stings)</option>
+			<option value="runes_english">English runes (joke option)</option>
+		</select>
+	</div>
 	<label for="input">Input</label>
 	<textarea id="input" class="input" onchange="transcribe();" spellcheck="false"></textarea>
 	<br>
 	<br>
 	<label for="output">Output</label>
-	<textarea id="output" class="output" readonly></textarea>
+	<textarea id="output" class="output" placeholder="fuþark" readonly></textarea>
 	<br>
 	<br>
 	<hr>
-	<p>This is a table containing pangrams in various languages. You can try them out!</p>
-	<table><tbody>
+	<p class="center">This is a table containing pangrams in various languages. You can try them out!</p>
+	<table class="center2"><tbody>
 		<tr> <td>Old Norse</td> <td>Kvemi nýr varðmaðr hér, leiðsk þjófar nú báðar pínur ok fyrirdǿmingar.</td> </tr>
 		<tr> <td>Old English</td> <td>Sēo ġeong ġiefu hielt wlitiġan blōstman mid rēad and gyldnum pricum.</td> </tr>
 		<tr> <td>Proto-Germanic</td> <td>Fagraniz kattiwiz hezǫ̂ hallōz būwidēdun an staupammai bergai.</td> </tr>
@@ -52,6 +52,42 @@
 
 	const separator_clause = [",", ":", "\"", "'"];
 	const separator_sentence = [".", "?", "!", ";"];
+
+	function do_placeholder() {
+		switch (option.value) {
+			case "futhark_younger_long":
+				output.placeholder = transcribe_futhark_younger("fuþǫrk", false);
+				break;
+
+			case "futhark_younger_short":
+				output.placeholder = transcribe_futhark_younger("fuþǫrk", true);
+				break;
+
+			case "futhark_elder_pgmc":
+				output.placeholder = transcribe_simple("fuþark", futhark_elder_pgmc);
+				break;
+
+			case "futhark_elder_norse":
+				output.placeholder = transcribe_simple("fuþark", futhark_elder_norse);
+				break;
+
+			case "runes_anglo":
+				output.placeholder = transcribe_simple("fuþorc", runes_anglo);
+				break;
+
+			case "runes_medieval":
+				output.placeholder = transcribe_simple("fuþark", runes_medieval);
+				break;
+
+			case "runes_medieval_2":
+				output.placeholder = transcribe_simple("fuþark", runes_medieval_2);
+				break;
+
+			case "runes_english":
+				output.placeholder = transcribe_simple("abcdefghijklmnopqrstuvwxyz", runes_english);
+				break;
+		}
+	}
 
 	function transcribe() {
 		// prepare variables
@@ -131,6 +167,8 @@
 
 		output.value = outputText;
 	}
+
+	do_placeholder();
 </script>
 </body>
 </html>
