@@ -389,6 +389,8 @@ function transcribe_futhark_younger(text2, short) {
 				skip = k - i;
 
 				break;
+			} else {
+				if (k == i + 1) output += "?";
 			}
 		}
 
@@ -421,6 +423,8 @@ function transcribe_simple(text, list) {
 				skip = k - i;
 
 				break;
+			} else {
+				if (k == i + 1) output += "?";
 			}
 		}
 
