@@ -20,6 +20,7 @@
 		<option value="runes_anglo">Anglo-Saxon runes</option>
 		<option value="runes_medieval">Medieval Scandinavian runes</option>
 		<option value="runes_medieval_2">Medieval Scandinavian runes (stings)</option>
+		<option value="runes_english">English runes (joke option)</option>
 	</select>
 	<br>
 	<br>
@@ -118,6 +119,10 @@
 
 					case "runes_medieval_2":
 						outputText += transcribe_simple(words[i], runes_medieval_2);
+						break;
+
+					case "runes_english":
+						outputText += transcribe_simple(words[i], runes_english);
 						break;
 				}
 
