@@ -47,7 +47,7 @@
 	const output = document.getElementById("output");
 	const option = document.getElementById("alphabet");
 
-	const illegal = ["-", "  "];
+	const illegal = ["  "];
 	const punctuation = [",", ".", "?", "!", ";", ":", "\"", "'", "\n"];
 
 	const separator_clause = [",", ":", "\"", "'"];
@@ -105,7 +105,7 @@
 		}
 
 		for (var i = 0; i < illegal.length; i++) {
-			if (inputText.includes(illegal[i])) inputText = inputText.replaceAll(illegal[i], " " + illegal[i]);
+			if (inputText.includes(illegal[i])) inputText = inputText.replaceAll(illegal[i], "");
 		}
 
 		// prepare variables
